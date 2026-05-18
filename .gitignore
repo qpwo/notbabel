@@ -1,0 +1,8 @@
+node_modules/
+grammars-v4/
+notbabel-core/
+*.tgz
+*.log
+*.pid
+http-*.txt
+.inputs.txt

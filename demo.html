@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>notbabel demo</title>
+<style>
+body { font: 16px system-ui, sans-serif; margin: 2rem; }
+pre { background: #111; color: #0f0; padding: 1rem; border-radius: .5rem; }
+.ok { color: #080; font-weight: 700; }
+</style>
+<script src="./notbabel.js"></script>
+</head>
+<body>
+<h1>notbabel demo</h1>
+<p id="status">waiting</p>
+<pre id="out"></pre>
+
+<script type="text/typescript">
+interface User {
+    name: string;
+    score: number;
+}
+
+type Mode = "loud" | "quiet";
+
+const user: User = {
+    name: "Ada",
+    score: 42,
+};
+
+function greet<T extends User>(person: T, mode?: Mode): string {
+    const suffix: string = mode === "loud" ? "!" : ".";
+    return (`hello ${person.name}: ${person.score}${suffix}` as string);
+}
+
+class Box<T> {
+    private value!: T;
+
+    constructor(value: T) {
+        this.value = value;
+    }
+
+    get(): T {
+        return this.value as T;
+    }
+}
+
+const box = new Box<User>(user);
+const result: string = greet<User>(box.get(), "loud");
+
+document.querySelector("#status")!.textContent = "notbabel ran";
+document.querySelector("#status")!.className = "ok";
+document.querySelector("#out")!.textContent = result;
+</script>
+</body>
+</html>
